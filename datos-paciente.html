@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Mis Datos Personales</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-btn">Inicio</a>
+        <a href="citas.html" class="nav-btn">Citas</a>
+        <a href="reservas.html" class="nav-btn">Reservas</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="medico-inicio.html" class="role-switch">Cambiar a Médico ⇄</a>
+      <a href="datos-paciente.html" class="user-profile-link" title="Mis Datos">
+        <div class="user-info">
+          <span class="greeting" id="headerGreeting">Hola, María Isabel</span>
+          <span class="role-label">Paciente • Mis datos</span>
+        </div>
+        <div class="avatar" id="headerAvatar">👤</div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="panel-header">
+        <div>
+          <h1>Ingresa tus Datos</h1>
+          <p class="subtitle">Mantén actualizada tu información personal, foto carnet y datos de contacto.</p>
+        </div>
+      </div>
+
+      <form id="formPaciente" class="patient-form-grid">
+        <div class="form-fields">
+          <div class="input-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" required />
+          </div>
+
+          <div class="input-group">
+            <label for="apellidos">Apellidos:</label>
+            <input type="text" id="apellidos" required />
+          </div>
+
+          <div class="two-cols">
+            <div class="input-group">
+              <label for="dni">DNI:</label>
+              <input type="text" id="dni" maxlength="8" required />
+            </div>
+            <div class="input-group">
+              <label for="sede">Sede:</label>
+              <select id="sede">
+                <option value="San Miguel">San Miguel</option>
+                <option value="Cercado de Lima">Cercado de Lima (CL)</option>
+                <option value="Miraflores">Miraflores</option>
+                <option value="Surco">Surco</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-badge">Contacto</div>
+
+          <div class="input-group">
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" required />
+          </div>
+        </div>
+
+        <div class="photo-and-phone">
+          <div class="photo-box" id="photoPreviewBox">
+            <img id="photoPreview" alt="Foto Carnet" style="display:none;" />
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <span class="img-icon">🖼️</span>
+              <span>img</span>
+              <small>Clic para subir foto</small>
+            </div>
+            <input type="file" id="fotoInput" accept="image/*" hidden />
+          </div>
+          <p class="photo-caption">Foto Carnet</p>
+
+          <div class="input-group">
+            <label for="telefono">Número de teléfono:</label>
+            <input type="tel" id="telefono" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-accent">Guardar Datos</button>
+            <a href="index.html" class="btn-secondary">Volver al Inicio</a>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

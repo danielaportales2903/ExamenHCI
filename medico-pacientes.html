@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Pacientes e Historiales</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="medico-inicio.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="medico-inicio.html" class="nav-btn">Inicio</a>
+        <a href="medico-pacientes.html" class="nav-btn active">Pacientes</a>
+        <a href="medico-calendario.html" class="nav-btn">Calendario</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html" class="role-switch">Cambiar a Paciente ⇄</a>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="greeting">Hola, Miguel B</span>
+          <span class="role-label">Médico</span>
+        </div>
+        <div class="avatar">🩺</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="section-badge large">Pacientes</div>
+
+      <div class="search-pills-row">
+        <div class="pill-search">
+          <label for="buscarDni">DNI :</label>
+          <input type="text" id="buscarDni" placeholder="71837___" maxlength="8" />
+        </div>
+
+        <div class="pill-search">
+          <label for="buscarSede">Sede :</label>
+          <input type="text" id="buscarSede" placeholder="Ej. San Miguel, Cercado, Miraflores..." />
+        </div>
+
+        <button type="button" id="btnLimpiarFiltros" class="btn-secondary">Mostrar todos</button>
+      </div>
+
+      <div class="patients-list" id="listaPacientes"></div>
+    </section>
+  </main>
+
+  <!-- MODAL HISTORIAL CLÍNICO -->
+  <div class="modal-backdrop" id="modalHistorial" style="display:none;">
+    <div class="modal-box large-modal">
+      <div class="modal-top">
+        <div>
+          <h3 id="histNombrePaciente">Historial Médico</h3>
+          <small id="histSubtitulo" class="subtitle"></small>
+        </div>
+        <button type="button" class="close-modal" id="cerrarModalHistorial">✕</button>
+      </div>
+
+      <div id="histListaRegistros" class="history-records"></div>
+
+      <form id="formNuevaNota" class="new-note-form">
+        <h4>Agregar nueva atención al historial</h4>
+        <div class="two-cols">
+          <input type="text" id="notaDiagnostico" placeholder="Diagnóstico o motivo de atención" required />
+          <input type="text" id="notaTratamiento" placeholder="Indicaciones / Tratamiento" required />
+        </div>
+        <button type="submit" class="btn-accent">Guardar en Historial</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

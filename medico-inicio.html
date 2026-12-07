@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Inicio Personal Médico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="medico-inicio.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="medico-inicio.html" class="nav-btn active">Inicio</a>
+        <a href="medico-pacientes.html" class="nav-btn">Pacientes</a>
+        <a href="medico-calendario.html" class="nav-btn">Calendario</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html" class="role-switch">Cambiar a Paciente ⇄</a>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="greeting">Hola, Miguel B</span>
+          <span class="role-label">Médico</span>
+        </div>
+        <div class="avatar">🩺</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="welcome-hero">
+        <div>
+          <h1>Bienvenido, Dr. Miguel B</h1>
+          <p>
+            Panel asistencial de Conecta Salud. Revisa tu agenda de pacientes programados para atender hoy
+            y accede rápidamente a los historiales clínicos por DNI o sede.
+          </p>
+          <div class="hero-actions">
+            <a href="medico-calendario.html" class="btn-accent">Ver Agenda de Atenciones</a>
+            <a href="medico-pacientes.html" class="btn-secondary">Buscar Historial de Pacientes</a>
+          </div>
+        </div>
+
+        <div class="hero-summary-card">
+          <h3>Resumen de Guardia</h3>
+          <p><strong>Médico:</strong> Dr. Miguel B</p>
+          <p><strong>Especialidad:</strong> Medicina General / Atención Integral</p>
+          <p><strong>Sedes activas:</strong> San Miguel y Cercado de Lima</p>
+          <p><strong>Pacientes registrados:</strong> <span id="medTotalPacientes">6</span></p>
+          <p><strong>Atenciones programadas:</strong> <span id="medTotalAgenda">5</span></p>
+        </div>
+      </div>
+
+      <div class="quick-cards-grid">
+        <a href="medico-calendario.html" class="quick-nav-card">
+          <div>
+            <span class="card-emoji">🗓️</span>
+            <h3>Calendario de Atenciones</h3>
+            <p>Visualiza las citas que tienes programadas para atender por fecha, paciente, sede y motivo.</p>
+          </div>
+        </a>
+
+        <a href="medico-pacientes.html" class="quick-nav-card">
+          <div>
+            <span class="card-emoji">📋</span>
+            <h3>Directorio e Historiales</h3>
+            <p>Filtra cualquier paciente por su número de DNI o sede de clínica y registra nuevas notas médicas.</p>
+          </div>
+        </a>
+
+        <a href="index.html" class="quick-nav-card">
+          <div>
+            <span class="card-emoji">⇄</span>
+            <h3>Vista de Paciente</h3>
+            <p>Cambia al portal del paciente para verificar cómo visualizan sus reservas y recordatorios.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

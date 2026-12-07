@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Reserva Express</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-btn">Inicio</a>
+        <a href="citas.html" class="nav-btn">Citas</a>
+        <a href="reservas.html" class="nav-btn active">Reservas</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="medico-inicio.html" class="role-switch">Cambiar a Médico ⇄</a>
+      <a href="datos-paciente.html" class="user-profile-link" title="Clic para editar tus datos personales">
+        <div class="user-info">
+          <span class="greeting" id="headerGreeting">Hola, María Isabel</span>
+          <span class="role-label">Paciente • Ver mis datos</span>
+        </div>
+        <div class="avatar" id="headerAvatar">👤</div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="section-badge large">Reserva Express</div>
+      <h1 style="margin-top:8px;">Reserva Express (Sin trámites ni términos médicos difíciles)</h1>
+      <p class="subtitle">Selecciona en lenguaje sencillo qué atención necesitas y el horario que mejor se adapte a tu jornada laboral.</p>
+
+      <form id="formReserva" class="reserve-form-vertical">
+        <div class="input-group full-row">
+          <label for="motivoSimple">¿Qué necesitas hacer?</label>
+          <select id="motivoSimple" required>
+            <option value="Chequeo General|Dr. Miguel B (Medicina General)|Piso 2 - Consultorio 204|Llegar 10 min antes con DNI">Chequeo médico general</option>
+            <option value="Oftalmología|Dr. Roberto López (Oftalmólogo)|Piso 8 - Consultorio 851|No usar lentes de contacto 4 horas antes">Revisión de la vista (Oftalmología)</option>
+            <option value="Recojo Medicina|Farmacia Central|Piso 3 - Ventanilla 2|Presentar receta digital o DNI">Recoger mis medicinas en Farmacia</option>
+            <option value="Muestra Orina|Laboratorio Clínico|Piso 1 - Toma de Muestras|Primera orina de la mañana en frasco estéril">Dejar análisis en Laboratorio</option>
+            <option value="Chequeo Dental|Dra. Elena Torres (Odontología)|Piso 4 - Consultorio 402|Cepillado previo normal">Revisión de dientes (Dentista)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="sedeReserva">Sede más cercana:</label>
+          <select id="sedeReserva">
+            <option value="San Miguel">San Miguel</option>
+            <option value="Cercado de Lima (CL)">Cercado de Lima (CL)</option>
+            <option value="Miraflores">Miraflores</option>
+            <option value="Surco">Surco</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="diaReserva">Día de Diciembre (2026):</label>
+          <input type="number" id="diaReserva" min="1" max="31" value="18" required />
+        </div>
+
+        <div class="input-group full-row">
+          <label for="horaReserva">Horario cómodo para tu trabajo:</label>
+          <select id="horaReserva">
+            <option value="08:00 AM (Antes del trabajo)">08:00 AM (Antes del trabajo)</option>
+            <option value="01:15 PM (Hora de almuerzo)">01:15 PM (Hora de almuerzo)</option>
+            <option value="06:30 PM (Saliendo del trabajo)">06:30 PM (Saliendo del trabajo)</option>
+          </select>
+        </div>
+
+        <div class="form-actions full-row">
+          <button type="submit" class="btn-accent">Confirmar Reserva</button>
+          <a href="citas.html" class="btn-secondary">Ver mis Citas</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

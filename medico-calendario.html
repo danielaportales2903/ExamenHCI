@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Agenda del Médico</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="medico-inicio.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="medico-inicio.html" class="nav-btn">Inicio</a>
+        <a href="medico-pacientes.html" class="nav-btn">Pacientes</a>
+        <a href="medico-calendario.html" class="nav-btn active">Calendario</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="index.html" class="role-switch">Cambiar a Paciente ⇄</a>
+      <div class="user-profile">
+        <div class="user-info">
+          <span class="greeting">Hola, Miguel B</span>
+          <span class="role-label">Médico</span>
+        </div>
+        <div class="avatar">🩺</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="calendar-header-row">
+        <div>
+          <div class="section-badge large">Agenda de Pacientes a Atender</div>
+          <p class="subtitle" style="margin-top:6px;">Citas programadas en tu turno médico. Haz clic en un día del calendario para filtrar.</p>
+        </div>
+        <a href="medico-pacientes.html" class="btn-secondary">Ir a Historiales Clínicos</a>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="events-column" id="listaAgendaMedico"></div>
+
+        <div class="month-column">
+          <div class="month-nav">
+            <button type="button" class="month-arrow">&lt;</button>
+            <h2>Diciembre</h2>
+            <button type="button" class="month-arrow">&gt;</button>
+          </div>
+
+          <div class="weekdays-row">
+            <span>L</span><span>M</span><span>Mi</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="days-grid" id="medicoDaysGrid"></div>
+          <p class="calendar-hint">Los días con círculo indican pacientes programados en tu consulta.</p>
+          <button type="button" id="btnMedVerTodas" class="btn-secondary small-btn">Ver toda mi agenda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

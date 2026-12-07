@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Mis Citas y Calendario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="index.html" class="brand">Conecta Salud</a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-btn">Inicio</a>
+        <a href="citas.html" class="nav-btn active">Citas</a>
+        <a href="reservas.html" class="nav-btn">Reservas</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <a href="medico-inicio.html" class="role-switch">Cambiar a Médico ⇄</a>
+      <a href="datos-paciente.html" class="user-profile-link" title="Clic para editar tus datos personales">
+        <div class="user-info">
+          <span class="greeting" id="headerGreeting">Hola, María Isabel</span>
+          <span class="role-label">Paciente • Ver mis datos</span>
+        </div>
+        <div class="avatar" id="headerAvatar">👤</div>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card-panel">
+      <div class="calendar-header-row">
+        <div>
+          <div class="section-badge large">Mis Citas Programadas</div>
+          <p class="subtitle" style="margin-top:6px;">Consulta los detalles específicos de cada atención y filtra por día en el calendario.</p>
+        </div>
+        <a href="reservas.html" class="btn-accent">+ Nueva Reserva</a>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="events-column" id="listaEventos"></div>
+
+        <div class="month-column">
+          <div class="month-nav">
+            <button type="button" id="prevMonth" class="month-arrow">&lt;</button>
+            <h2 id="monthTitle">Diciembre</h2>
+            <button type="button" id="nextMonth" class="month-arrow">&gt;</button>
+          </div>
+
+          <div class="weekdays-row">
+            <span>L</span><span>M</span><span>Mi</span><span>J</span><span>V</span><span>S</span><span>D</span>
+          </div>
+          <div class="days-grid" id="daysGrid"></div>
+          <p class="calendar-hint">Haz clic en un día marcado con círculo para ver la cita específica de esa fecha.</p>
+          <button type="button" id="btnVerTodas" class="btn-secondary small-btn">Mostrar todas las citas</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETALLE ESPECÍFICO DE CITA -->
+  <div class="modal-backdrop" id="modalDetalle" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitulo">Detalle Completo de la Cita</h3>
+        <button type="button" class="close-modal" id="cerrarModalDetalle">✕</button>
+      </div>
+      <div id="modalCuerpo" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-accent" id="btnCancelarCita">Cancelar esta cita</button>
+        <button type="button" class="btn-secondary" id="btnOkDetalle">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
